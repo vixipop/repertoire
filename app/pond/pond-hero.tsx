@@ -19,7 +19,7 @@ import { hourFor, lookAt } from "./time-of-day";
  * The canvases are created inside the effect so that React strict mode's double
  * mount gets fresh WebGL contexts rather than a lost one.
  */
-export default function PondHero() {
+export default function PondHero({ className = "" }: { className?: string }) {
   const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -78,7 +78,7 @@ export default function PondHero() {
 
   return (
     <div
-      className="pond-hero appear"
+      className={`pond-hero appear ${className}`.trim()}
       ref={hostRef}
       role="img"
       aria-label="A pond with swans gliding across it. Move over the water to ripple it; click to startle the swans, or right-click to toss them some corn."

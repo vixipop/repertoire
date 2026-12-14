@@ -1212,3 +1212,33 @@ body:has(.cs-lightbox[open]) { overflow: hidden; }
 }
 .cs-compare-tag-before { left: 10px; }
 .cs-compare-tag-after { right: 10px; }
+
+/* ==========================================================================
+   /thebirthday — the pond full-screen, for phones
+   ========================================================================== */
+
+/* The page is one screen: no scroll, no rubber-band, no pull-to-refresh. */
+html:has(.bday),
+html:has(.bday) body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #0e0e0e;
+}
+.bday {
+  position: fixed;
+  inset: 0;
+}
+/* Fill the visible screen (dvh follows the phone's collapsing address bar).
+   The engine still feathers the edge, so the pond reads as a painted sheet. */
+.pond-hero.pond-full {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  aspect-ratio: auto;
+  touch-action: none; /* the whole screen is water: no page scroll or zoom */
+  --say-size: 16px;
+}
