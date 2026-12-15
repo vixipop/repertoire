@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { IM_Fell_English } from "next/font/google";
+import { IM_Fell_English, IM_Fell_English_SC } from "next/font/google";
 import PondHero from "../pond/pond-hero";
+import { MoonCard, StarCard } from "./tarot";
 
 // The card's lettering: IM Fell English italic, cut from 17th-century English type.
 // Loaded on this page only.
 const fell = IM_Fell_English({ subsets: ["latin"], weight: "400", style: "italic", display: "swap" });
+// Its small capitals, for the date and venue and the tarot cards' names.
+const fellSC = IM_Fell_English_SC({ subsets: ["latin"], weight: "400", display: "swap", variable: "--fell-sc" });
 
 export const metadata: Metadata = {
   title: "The birthday",
@@ -26,35 +29,45 @@ export const viewport: Viewport = {
  */
 // The card's words, broken by hand so the lines follow the oval: short at the
 // top and bottom, longest across the middle. Each line is kept whole.
-const VERSES = [
-  ["the cauldron gurgles,", "the candles are lit,", "and the moon is waxing,"],
-  [
-    "for on this friday, the",
-    "eighteenth day of december,",
-    "i complete my three hundred",
-    "and ninth moon. you are hereby",
-    "summoned to an evening of",
-    "magic, mirth and mezcal.",
-  ],
-  ["✦"],
-  ["friday, 18th december", "7pm onwards", "bohemians,", "indiranagar"],
+const OPENING = ["the cauldron gurgles,", "the candles are lit,", "and the moon is waxing,"];
+const SUMMONS = [
+  "for on this friday, the",
+  "eighteenth day of december,",
+  "i complete my three hundred",
+  "and ninth moon. you are hereby",
+  "summoned to an evening of",
 ];
+const TAGLINE = "magic, mirth and mezcal.";
+
+const lines = (list: string[]) => list.map((line) => <span key={line}>{line}</span>);
 
 export default function TheBirthday() {
   return (
     <main className="bday">
       <PondHero className="pond-full" />
-      {/* The paper-cut card floats over the water; the pond shows through its cut-outs. */}
-      <div className="bday-card">
+      {/* The paper-cut card floats over the water; the pond shows through its cut-outs.
+          Two tarot cards are tucked behind it, at opposite corners. */}
+      <div className={`bday-card ${fellSC.variable}`}>
+        <MoonCard className="bday-tarot is-moon" font={fellSC.style.fontFamily} />
+        <StarCard className="bday-tarot is-star" font={fellSC.style.fontFamily} />
         <img src="/thebirthday/frame.webp" alt="" width={1152} height={1454} />
         <div className={`bday-words ${fell.className}`}>
-          {VERSES.map((verse, i) => (
-            <p key={i}>
-              {verse.map((line) => (
-                <span key={line}>{line}</span>
-              ))}
-            </p>
-          ))}
+          <p className="bday-head">a summons</p>
+          <p className="bday-open">{lines(OPENING)}</p>
+          <p className="bday-rule" aria-hidden="true">✦</p>
+          <p>
+            {lines(SUMMONS)}
+            <span className="bday-tag">{TAGLINE}</span>
+          </p>
+          <p className="bday-rule" aria-hidden="true">✦</p>
+          <p className="bday-when">
+            <span>friday · 18th december</span>
+            <span>seven o&rsquo;clock onwards</span>
+          </p>
+          <p className="bday-where">
+            <span>bohemians</span>
+            <span className="bday-small">indiranagar</span>
+          </p>
         </div>
       </div>
     </main>

@@ -1262,11 +1262,24 @@ html:has(.bday) body {
   width: 100%;
   height: auto;
 }
-/* The lettering sits in the card's oval (measured on frame.webp: 19–80% across,
-   12–88% down), in brown ink on the paper. Sizes are in card widths (cqw), so the
-   hand-made line breaks hold at any size. */
-.bday-words {
+/* The tarot cards, laid over the paper card's lace corners, clear of the oval. */
+.bday-tarot {
   position: absolute;
+  z-index: 1;
+  width: 25%;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.35));
+}
+.bday-tarot.is-moon { top: -5%; right: 0; transform: rotate(10deg); }
+.bday-tarot.is-star { bottom: -5%; left: 0; transform: rotate(-9deg); }
+
+/* The lettering sits in the card's oval (measured on frame.webp: 19–80% across,
+   12–88% down), in brown ink with wine-red accents. Sizes are in card widths
+   (cqw), so the hand-made line breaks hold at any size. */
+.bday-words {
+  --wine: #7a2630;
+  position: absolute;
+  z-index: 2;
   left: 19%;
   right: 20%;
   top: 12%;
@@ -1275,12 +1288,53 @@ html:has(.bday) body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2.4cqw;
+  gap: 2cqw;
   text-align: center;
   color: #3b2415;
-  font-size: 3.95cqw;
-  line-height: 1.3;
+  font-size: 3.5cqw;
+  line-height: 1.32;
 }
 .bday-words p { margin: 0; }
 .bday-words span { display: block; white-space: nowrap; }
-.bday-words p:nth-child(3) { font-size: 3cqw; opacity: 0.7; line-height: 1; }
+/* The heading: "a summons" in wine small capitals. */
+.bday-head {
+  color: var(--wine);
+  font-family: var(--fell-sc), serif;
+  font-style: normal;
+  font-size: 3.3cqw;
+  letter-spacing: 0.16em;
+  margin-right: -0.16em !important; /* keep the spaced caps centred */
+}
+.bday-tag { color: var(--wine); font-size: 4.1cqw; margin-top: 0.6cqw; }
+.bday-open { color: var(--wine); font-size: 3.8cqw; }
+/* a short rule with a star at its middle */
+.bday-rule {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  color: var(--wine);
+  font-size: 2.4cqw;
+  line-height: 1;
+}
+.bday-rule::before,
+.bday-rule::after {
+  content: "";
+  width: 9cqw;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+.bday-when,
+.bday-where {
+  font-family: var(--fell-sc), serif;
+  font-style: normal;
+  letter-spacing: 0.06em;
+}
+.bday-when { font-size: 3.4cqw; }
+.bday-when span + span { font-size: 2.7cqw; opacity: 0.8; margin-top: 0.4cqw; }
+.bday-where { color: var(--wine); font-size: 4.8cqw; line-height: 1.15; }
+.bday-where .bday-small { font-size: 2.9cqw; color: #3b2415; letter-spacing: 0.14em; }
+
+/* An invite stands on its own: no site dock or theme toggle on this page. */
+html:has(.bday) .floating-dock,
+html:has(.bday) .theme-toggle-anchor { display: none; }
