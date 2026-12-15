@@ -24,6 +24,22 @@ export const viewport: Viewport = {
  * screen, edge to edge, rather than sitting in the homepage's 540px column.
  * Styles are under "/thebirthday" in globals.css.
  */
+// The card's words, broken by hand so the lines follow the oval: short at the
+// top and bottom, longest across the middle. Each line is kept whole.
+const VERSES = [
+  ["the cauldron gurgles,", "the candles are lit,", "and the moon is waxing,"],
+  [
+    "for on this friday, the",
+    "eighteenth day of december,",
+    "i complete my three hundred",
+    "and ninth moon. you are hereby",
+    "summoned to an evening of",
+    "magic, mirth and mezcal.",
+  ],
+  ["✦"],
+  ["friday, 18th december", "7pm onwards", "bohemians,", "indiranagar"],
+];
+
 export default function TheBirthday() {
   return (
     <main className="bday">
@@ -32,19 +48,13 @@ export default function TheBirthday() {
       <div className="bday-card">
         <img src="/thebirthday/frame.webp" alt="" width={1152} height={1454} />
         <div className={`bday-words ${fell.className}`}>
-          <p>
-            friday
-            <br />
-            18th december
-            <br />
-            7pm onwards
-          </p>
-          <span aria-hidden="true">✦</span>
-          <p>
-            bohemians
-            <br />
-            indiranagar
-          </p>
+          {VERSES.map((verse, i) => (
+            <p key={i}>
+              {verse.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </p>
+          ))}
         </div>
       </div>
     </main>
