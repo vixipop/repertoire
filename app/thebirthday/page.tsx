@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import { Mystery_Quest } from "next/font/google";
 import PondHero from "../pond/pond-hero";
+
+// The whimsical hand for the card's lettering; loaded on this page only.
+const whimsy = Mystery_Quest({ subsets: ["latin"], weight: "400", display: "swap" });
 
 export const metadata: Metadata = {
   title: "The birthday",
@@ -24,7 +28,24 @@ export default function TheBirthday() {
     <main className="bday">
       <PondHero className="pond-full" />
       {/* The paper-cut card floats over the water; the pond shows through its cut-outs. */}
-      <img className="bday-card" src="/thebirthday/frame.webp" alt="" width={1152} height={1454} />
+      <div className="bday-card">
+        <img src="/thebirthday/frame.webp" alt="" width={1152} height={1454} />
+        <div className={`bday-words ${whimsy.className}`}>
+          <p>
+            friday
+            <br />
+            18th december
+            <br />
+            7pm onwards
+          </p>
+          <span aria-hidden="true">✦</span>
+          <p>
+            bohemians
+            <br />
+            indiranagar
+          </p>
+        </div>
+      </div>
     </main>
   );
 }
