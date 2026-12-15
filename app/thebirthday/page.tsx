@@ -3,8 +3,9 @@ import { IM_Fell_English, IM_Fell_English_SC } from "next/font/google";
 import PondHero from "../pond/pond-hero";
 import { MoonCard, StarCard } from "./tarot";
 import EditMode from "./edit-mode";
-import { layoutVars, type Layout } from "./editor";
+import { layoutVars, textTransform, type Content, type Layout, type TextKey } from "./editor";
 import savedLayout from "./layout.json";
+import savedContent from "./content.json";
 
 // Where everything sits: edit it live at /thebirthday#edit, or by hand in layout.json.
 const LAYOUT = savedLayout as Layout;
@@ -33,19 +34,20 @@ export const viewport: Viewport = {
  * screen, edge to edge, rather than sitting in the homepage's 540px column.
  * Styles are under "/thebirthday" in globals.css.
  */
-// The card's words, broken by hand so the lines follow the oval: short at the
-// top and bottom, longest across the middle. Each line is kept whole.
-const OPENING = ["the cauldron gurgles,", "the candles are lit,", "and the moon is waxing,"];
-const SUMMONS = [
-  "for on this friday, the",
-  "eighteenth day of december,",
-  "i complete my three hundred",
-  "and ninth moon. you are hereby",
-  "summoned to an evening of",
-];
-const TAGLINE = "magic, mirth and mezcal.";
+// The card's words live in content.json, one string per line, broken by hand so
+// the lines follow the oval. Edit them live at /thebirthday#edit (double-click).
+const TEXT = savedContent as Content;
 
-const lines = (list: string[]) => list.map((line) => <span key={line}>{line}</span>);
+/** One text layer: its lines, and its own nudge and scale from layout.json. */
+function Layer({ k, className }: { k: TextKey; className?: string }) {
+  return (
+    <p className={className} data-edit={k} style={{ transform: textTransform(LAYOUT.text[k]) }}>
+      {TEXT[k].map((line, i) => (
+        <span key={i}>{line}</span>
+      ))}
+    </p>
+  );
+}
 
 export default function TheBirthday() {
   return (
@@ -58,25 +60,17 @@ export default function TheBirthday() {
         <StarCard data-edit="star" className="bday-tarot is-star" font={fellSC.style.fontFamily} />
         <img src="/thebirthday/frame.webp" alt="" width={1152} height={1454} />
         <div className={`bday-words ${fell.className}`} data-edit="words">
-          <p className="bday-head">a summons</p>
-          <p className="bday-open">{lines(OPENING)}</p>
+          <Layer k="head" className="bday-head" />
+          <Layer k="open" className="bday-open" />
           <p className="bday-rule" aria-hidden="true">✦</p>
-          <p>
-            {lines(SUMMONS)}
-            <span className="bday-tag">{TAGLINE}</span>
-          </p>
+          <Layer k="summons" />
+          <Layer k="tag" className="bday-tag" />
           <p className="bday-rule" aria-hidden="true">✦</p>
-          <p className="bday-when">
-            <span>friday · 18th december</span>
-            <span>seven o&rsquo;clock onwards</span>
-          </p>
-          <p className="bday-where">
-            <span>bohemians</span>
-            <span className="bday-small">indiranagar</span>
-          </p>
+          <Layer k="when" className="bday-when" />
+          <Layer k="where" className="bday-where" />
         </div>
       </div>
-      <EditMode layout={LAYOUT} />
+      <EditMode layout={LAYOUT} content={TEXT} />
     </main>
   );
 }

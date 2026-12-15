@@ -1320,7 +1320,7 @@ html:has(.bday) body {
   letter-spacing: 0.16em;
   margin-right: -0.16em !important; /* keep the spaced caps centred */
 }
-.bday-tag { color: var(--wine); font-size: 4.1cqw; margin-top: 0.6cqw; }
+.bday-tag { color: var(--wine); font-size: 4.1cqw; margin-top: -1.4cqw !important; }
 .bday-open { color: var(--wine); font-size: 3.8cqw; }
 /* a short rule with a star at its middle */
 .bday-rule {
@@ -1348,13 +1348,24 @@ html:has(.bday) body {
 .bday-when { font-size: 3.4cqw; }
 .bday-when span + span { font-size: 2.7cqw; opacity: 0.8; margin-top: 0.4cqw; }
 .bday-where { color: var(--wine); font-size: 4.8cqw; line-height: 1.15; }
-.bday-where .bday-small { font-size: 2.9cqw; color: #3b2415; letter-spacing: 0.14em; }
+.bday-where span + span { font-size: 2.9cqw; color: #3b2415; letter-spacing: 0.14em; }
 
 /* Edit mode (/thebirthday#edit): every piece can be picked up and moved. */
 .bday.is-editing .bday-card,
 .bday.is-editing [data-edit] { pointer-events: auto; touch-action: none; cursor: grab; }
 .bday.is-editing [data-edit]:active { cursor: grabbing; }
 .bday.is-editing [data-edit].is-picked { outline: 2px dashed #fff; outline-offset: 3px; }
+.bday.is-editing .bday-words [data-edit]:hover:not(.is-picked) { outline: 1px solid rgb(255 255 255 / 0.6); outline-offset: 2px; }
+/* typing into a text layer */
+.bday.is-editing [data-edit].is-typing {
+  cursor: text;
+  outline: 2px solid #c9a24a;
+  outline-offset: 3px;
+  -webkit-user-select: text;
+  user-select: text;
+  caret-color: #7a2630;
+}
+.bday.is-editing [data-edit].is-typing span { white-space: pre; }
 .bday-editbar {
   position: fixed;
   z-index: 10;

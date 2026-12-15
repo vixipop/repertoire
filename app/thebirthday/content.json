@@ -1,0 +1,14 @@
+{
+  "head": ["a summons"],
+  "open": ["the cauldron gurgles,", "the candles are lit,", "and the moon is waxing,"],
+  "summons": [
+    "for on this friday, the",
+    "eighteenth day of december,",
+    "i complete my three hundred",
+    "and ninth moon. you are hereby",
+    "summoned to an evening of"
+  ],
+  "tag": ["magic, mirth and mezcal."],
+  "when": ["friday · 18th december", "seven o’clock onwards"],
+  "where": ["bohemians", "indiranagar"]
+}
