@@ -46,7 +46,7 @@ function Frame({ numeral, title, font, children }: { numeral: string; title: str
   );
 }
 
-export function MoonCard({ font, className }: { font: string; className?: string }) {
+export function MoonCard({ font, className, ...rest }: { font: string; className?: string; "data-edit"?: string }) {
   const rays = Array.from({ length: 24 }, (_, i) => {
     const a = (Math.PI * 2 * i) / 24;
     const r1 = 37;
@@ -57,7 +57,7 @@ export function MoonCard({ font, className }: { font: string; className?: string
     [28, 150], [44, 142], [96, 142], [112, 150], [36, 160], [104, 160], [70, 146],
   ];
   return (
-    <svg className={className} viewBox="0 0 140 240" aria-hidden="true">
+    <svg className={className} viewBox="0 0 140 240" aria-hidden="true" {...rest}>
       <Frame numeral="XVIII" title="THE MOON" font={font}>
         {rays.map((r, i) => (
           <line key={i} {...r} stroke={GOLD} strokeWidth="1.4" strokeLinecap="round" />
@@ -88,12 +88,12 @@ export function MoonCard({ font, className }: { font: string; className?: string
   );
 }
 
-export function StarCard({ font, className }: { font: string; className?: string }) {
+export function StarCard({ font, className, ...rest }: { font: string; className?: string; "data-edit"?: string }) {
   const small = [
     [30, 52], [110, 52], [22, 92], [118, 92], [38, 128], [102, 128], [70, 136],
   ];
   return (
-    <svg className={className} viewBox="0 0 140 240" aria-hidden="true">
+    <svg className={className} viewBox="0 0 140 240" aria-hidden="true" {...rest}>
       <Frame numeral="XVII" title="THE STAR" font={font}>
         <polygon points={star(70, 86, 34, 12)} fill={GOLD} stroke={INK} strokeWidth="1" strokeLinejoin="round" />
         <polygon points={star(70, 86, 20, 8)} fill="#f6ecc9" stroke={INK} strokeWidth="0.6" strokeLinejoin="round" />

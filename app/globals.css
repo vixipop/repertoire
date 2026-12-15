@@ -1249,8 +1249,10 @@ html:has(.bday) body {
   z-index: 3;
   left: 50%;
   top: 50%;
-  width: min(94vw, calc(88dvh * 1152 / 1454));
-  transform: translate(-50%, -50%);
+  /* Placement and size come from layout.json (set as variables on .bday; edit
+     them live with /thebirthday#edit). Width is in vw, capped by the screen height. */
+  width: min(calc(var(--card-w, 94) * 1vw), calc(var(--card-w, 94) * 0.9362dvh * 1152 / 1454));
+  transform: translate(-50%, -50%) translate(calc(var(--card-x, 0) * 1vw), calc(var(--card-y, 0) * 1dvh));
   container-type: inline-size; /* the lettering scales with the card */
   pointer-events: none;
   -webkit-user-select: none;
@@ -1265,13 +1267,24 @@ html:has(.bday) body {
 /* The tarot cards, laid over the paper card's lace corners, clear of the oval. */
 .bday-tarot {
   position: absolute;
-  z-index: 1;
+  z-index: 3; /* above the lettering, as if laid on top of the card */
   width: 25%;
   height: auto;
   filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.35));
 }
-.bday-tarot.is-moon { top: -5%; right: 0; transform: rotate(10deg); }
-.bday-tarot.is-star { bottom: -5%; left: 0; transform: rotate(-9deg); }
+/* Position (% of the card), width (% of the card) and tilt, from layout.json. */
+.bday-tarot.is-moon {
+  left: calc(var(--moon-x, 75) * 1%);
+  top: calc(var(--moon-y, -5) * 1%);
+  width: calc(var(--moon-w, 25) * 1%);
+  transform: rotate(calc(var(--moon-r, 10) * 1deg));
+}
+.bday-tarot.is-star {
+  left: calc(var(--star-x, 0) * 1%);
+  top: calc(var(--star-y, 71) * 1%);
+  width: calc(var(--star-w, 25) * 1%);
+  transform: rotate(calc(var(--star-r, -9) * 1deg));
+}
 
 /* The lettering sits in the card's oval (measured on frame.webp: 19–80% across,
    12–88% down), in brown ink with wine-red accents. Sizes are in card widths
@@ -1280,6 +1293,8 @@ html:has(.bday) body {
   --wine: #7a2630;
   position: absolute;
   z-index: 2;
+  /* nudged and scaled as one block, from layout.json */
+  transform: translate(calc(var(--words-x, 0) * 1cqw), calc(var(--words-y, 0) * 1cqw)) scale(var(--words-s, 1));
   left: 19%;
   right: 20%;
   top: 12%;
@@ -1334,6 +1349,46 @@ html:has(.bday) body {
 .bday-when span + span { font-size: 2.7cqw; opacity: 0.8; margin-top: 0.4cqw; }
 .bday-where { color: var(--wine); font-size: 4.8cqw; line-height: 1.15; }
 .bday-where .bday-small { font-size: 2.9cqw; color: #3b2415; letter-spacing: 0.14em; }
+
+/* Edit mode (/thebirthday#edit): every piece can be picked up and moved. */
+.bday.is-editing .bday-card,
+.bday.is-editing [data-edit] { pointer-events: auto; touch-action: none; cursor: grab; }
+.bday.is-editing [data-edit]:active { cursor: grabbing; }
+.bday.is-editing [data-edit].is-picked { outline: 2px dashed #fff; outline-offset: 3px; }
+.bday-editbar {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(94vw, 460px);
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgb(20 16 14 / 0.88);
+  color: #f3e9d4;
+  font: 14px/1.3 system-ui, sans-serif;
+  display: grid;
+  gap: 8px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.bday-editbar label { display: grid; grid-template-columns: 52px 1fr 44px; align-items: center; gap: 8px; }
+.bday-editbar input[type="range"] { width: 100%; accent-color: #c9a24a; min-height: 32px; }
+.bday-editbar output { text-align: right; font-variant-numeric: tabular-nums; opacity: 0.8; }
+.bday-editbar .row { display: flex; gap: 8px; align-items: center; }
+.bday-editbar .name { flex: 1; font-weight: 600; }
+.bday-editbar .hint { font-size: 12px; opacity: 0.7; }
+.bday-editbar button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #3a302a;
+  color: inherit;
+  font: inherit;
+}
+.bday-editbar button.save { background: #c9a24a; color: #1a1410; font-weight: 600; }
+.bday-editbar button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* An invite stands on its own: no site dock or theme toggle on this page. */
 html:has(.bday) .floating-dock,

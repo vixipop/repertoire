@@ -2,6 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { IM_Fell_English, IM_Fell_English_SC } from "next/font/google";
 import PondHero from "../pond/pond-hero";
 import { MoonCard, StarCard } from "./tarot";
+import EditMode from "./edit-mode";
+import { layoutVars, type Layout } from "./editor";
+import savedLayout from "./layout.json";
+
+// Where everything sits: edit it live at /thebirthday#edit, or by hand in layout.json.
+const LAYOUT = savedLayout as Layout;
 
 // The card's lettering: IM Fell English italic, cut from 17th-century English type.
 // Loaded on this page only.
@@ -43,15 +49,15 @@ const lines = (list: string[]) => list.map((line) => <span key={line}>{line}</sp
 
 export default function TheBirthday() {
   return (
-    <main className="bday">
+    <main className="bday" style={layoutVars(LAYOUT) as React.CSSProperties}>
       <PondHero className="pond-full" />
       {/* The paper-cut card floats over the water; the pond shows through its cut-outs.
           Two tarot cards are tucked behind it, at opposite corners. */}
-      <div className={`bday-card ${fellSC.variable}`}>
-        <MoonCard className="bday-tarot is-moon" font={fellSC.style.fontFamily} />
-        <StarCard className="bday-tarot is-star" font={fellSC.style.fontFamily} />
+      <div className={`bday-card ${fellSC.variable}`} data-edit="card">
+        <MoonCard data-edit="moon" className="bday-tarot is-moon" font={fellSC.style.fontFamily} />
+        <StarCard data-edit="star" className="bday-tarot is-star" font={fellSC.style.fontFamily} />
         <img src="/thebirthday/frame.webp" alt="" width={1152} height={1454} />
-        <div className={`bday-words ${fell.className}`}>
+        <div className={`bday-words ${fell.className}`} data-edit="words">
           <p className="bday-head">a summons</p>
           <p className="bday-open">{lines(OPENING)}</p>
           <p className="bday-rule" aria-hidden="true">✦</p>
@@ -70,6 +76,7 @@ export default function TheBirthday() {
           </p>
         </div>
       </div>
+      <EditMode layout={LAYOUT} />
     </main>
   );
 }
