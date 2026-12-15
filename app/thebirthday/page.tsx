@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Mystery_Quest } from "next/font/google";
+import { IM_Fell_English } from "next/font/google";
 import PondHero from "../pond/pond-hero";
 
-// The whimsical hand for the card's lettering; loaded on this page only.
-const whimsy = Mystery_Quest({ subsets: ["latin"], weight: "400", display: "swap" });
+// The card's lettering: IM Fell English italic, cut from 17th-century English type.
+// Loaded on this page only.
+const fell = IM_Fell_English({ subsets: ["latin"], weight: "400", style: "italic", display: "swap" });
 
 export const metadata: Metadata = {
   title: "The birthday",
@@ -30,7 +31,7 @@ export default function TheBirthday() {
       {/* The paper-cut card floats over the water; the pond shows through its cut-outs. */}
       <div className="bday-card">
         <img src="/thebirthday/frame.webp" alt="" width={1152} height={1454} />
-        <div className={`bday-words ${whimsy.className}`}>
+        <div className={`bday-words ${fell.className}`}>
           <p>
             friday
             <br />
