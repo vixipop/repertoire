@@ -1242,3 +1242,18 @@ html:has(.bday) body {
   touch-action: none; /* the whole screen is water: no page scroll or zoom */
   --say-size: 16px;
 }
+/* The paper-cut card, centred on the water. It never takes a tap: splashes and
+   corn still reach the pond beneath it. Sized to fit the screen either way up. */
+.bday-card {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  width: min(86vw, calc(84dvh * 1152 / 1454));
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  filter: drop-shadow(0 10px 24px rgb(0 0 0 / 0.45));
+}

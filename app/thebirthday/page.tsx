@@ -23,6 +23,8 @@ export default function TheBirthday() {
   return (
     <main className="bday">
       <PondHero className="pond-full" />
+      {/* The paper-cut card floats over the water; the pond shows through its cut-outs. */}
+      <img className="bday-card" src="/thebirthday/frame.webp" alt="" width={1152} height={1454} />
     </main>
   );
 }
